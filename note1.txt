@@ -1,0 +1,25 @@
+-> Docker Image is not a image or picture  it is basically an executable file 
+->docker image are generally used to build containers
+->Docker Image is a blue print of creating containers
+-> using a single docker image we can create a mutliple docker containers
+
+
+******************* Docker basic commands ****************************
+-> % docker pull image_name
+(image is am executable file)
+-> % docker images
+(displays all images in docker)
+(when ever we try to run an image it create a container using its image_name)
+-> % docker pull image_name
+([pull]: pull will only the image .it will not run the image )
+( while [run] : will pull and run the image and creates a conatiner)
+-> % docker run -it image_name
+(it = interactive mode)
+-> % docker ps -a
+(we can see how many container are there)
+-> % docker ps 
+(we can see the running containers)
+-> % docker start conatiner or conatinerID
+(we can start an existing container)
+-> % docker stop conatiner or conatinerID
+(we can stop an existing container)
