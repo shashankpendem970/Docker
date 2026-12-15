@@ -7,19 +7,85 @@
 ******************* Docker basic commands ****************************
 -> % docker pull image_name
 (image is am executable file)
+
 -> % docker images
 (displays all images in docker)
 (when ever we try to run an image it create a container using its image_name)
+
 -> % docker pull image_name
 ([pull]: pull will only the image .it will not run the image )
 ( while [run] : will pull and run the image and creates a conatiner)
+
 -> % docker run -it image_name
 (it = interactive mode)
+
 -> % docker ps -a
 (we can see how many container are there)
+
 -> % docker ps 
 (we can see the running containers)
+
 -> % docker start conatiner or conatinerID
 (we can start an existing container)
+
 -> % docker stop conatiner or conatinerID
 (we can stop an existing container)
+
+-> % docker rmi image_name
+(permanantly deletes an existing image)
+
+-> % docker rm container_name
+(permanantly deletes an existing conatiner)
+
+
+Attach = Connect your terminal to a running container.
+-> % docker run -it ubuntu
+(when you run these command)
+(This starts an Ubuntu container and attaches your terminal to it.)
+You might see:
+-> root@a1b2c3d4:/# %
+(Now you are inside the Ubuntu container.)
+
+Detach = Disconnect your terminal from the container without stopping it.
+
+(To detach without stopping the container, press:)
+Ctrl + P
+Ctrl + Q
+
+-> % docker run -d mysql -e MYSQL_ROOT_PASSWORD=secret_mysql
+(this is the command we can also run in deatach mode)
+-> % docker run -d image_name
+
+(we can also give our custom name to a conatiner)
+-> % docker run --name container_name -d image_name
+
+(the prefect command to create a custom conatiner and run it )
+-> % docker run -d -e MYSQL_ROOT_PASSWORD=secret --name mysql-older mysql:8.0
+
+({generally a docker image contains layers
+
+conatiner
+    |
+Layer 2
+    |
+Layer 1
+    |
+Base Layer
+
+}) (base layer contains linux based command)
+
+
+//************************ PORT BINDING ****************************//
+(mapping host-port with conatiner-port is called port binding)
+[-p host port:conatiner port]
+docker run -d -e MYSQL_ROOT_PASSWORD=secret --name conatiner_name -p3030:7086 mysql:8.0
+
+
+//++++++++++++++++++++++ Trubleshoot Commands +++++++++++++++++++++++++//
+-> % docker logs conatiner_ID
+(we can check logs of a conatiner)
+-> % docker exec -it CONT_ID /bin/bash
+(we can access the bash or shell of particluar conatianer)
+
+-> %  docker exec -it a02d0c850fcd bin/sh
+(we can access the bash or shell of particluar conatianer)
