@@ -1,0 +1,33 @@
+/++++++++++++++++. Developing with Docker  ++++++++++++++++++/
+Docker Network
+–––––––––––––––
+
+
+
+
+
+
+
+
+
+/++++++++++++++++++++++++++  Docker Compose  +++++++++++++++++++++++++++++/
+//Docker Compose is a tool for defining and running multi-container applications.
+to use docker compose we create an yaml file
+//when we write the code in yaml file it by defalut all conatiners in the same Network
+
+
+//running of yaml file 
+> % docker compose -f filename.yaml up -d
+//to do delete any paritcular docker compose conatiners
+> % docker compose -f filename.yaml down
+
+//.yaml ka syntax
+
+services:
+    service_name:
+        image:image_name
+        ports:-host_port:container_port
+        environment:
+        MONGO_INITDB_ROOT_USERNAME: admin
+        - MONGO_INITDB_ROOT_PASSWORD=qwerty
+            
