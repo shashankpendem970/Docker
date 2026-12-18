@@ -1,0 +1,11 @@
+/+++++++++++++++++++++++ Dockerizing our App ++++++++++++++++++++++++/
+// dockerization is process of converting our application into an running docker container
+
+    Dockerizing our App
+        testapp
+            |
+            V
+        docker image
+            |
+            V
+        containers
